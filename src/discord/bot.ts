@@ -113,8 +113,10 @@ export class DiscordBot {
       const reply = await interaction.editReply({ content: 'Multiple sources found. Pick one:', components: [menuRow] });
 
       try {
+        // The picker is posted publicly, so only the user who ran /go-live may choose.
         const collected = await reply.awaitMessageComponent({
           componentType: ComponentType.StringSelect,
+          filter: (i) => i.user.id === interaction.user.id,
           time: 30_000,
         }) as StringSelectMenuInteraction;
 
