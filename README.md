@@ -58,7 +58,7 @@ You stream the movie over Discord screen share as usual. This bot gives your fri
 
 ## Prerequisites
 
-- Node.js >= 22.12.0
+- Node.js >= 22.18.0
 - Chrome or Chromium (for the browser extension)
 - A Discord bot token and application ID
 - VLC (optional, for local file playback)
@@ -176,7 +176,9 @@ ACTION_LOG_ENABLED=true
 
 ## Chrome Extension
 
-The extension connects to the local app over WebSocket (`ws://localhost:9393`) and injects content scripts into supported streaming sites. Each content script reads playback state every 2 seconds and listens for commands from the background service worker.
+The extension connects to the local app over WebSocket (`ws://127.0.0.1:9393`) and injects content scripts into supported streaming sites. Each content script reads playback state every 2 seconds and listens for commands from the background service worker.
+
+The WebSocket server listens on the loopback interface only and accepts connections only from `chrome-extension://` origins, so other machines on your network and ordinary web pages can't connect to it.
 
 Supported sites:
 
@@ -306,14 +308,14 @@ No changes needed to the local app, background script, or Discord bot.
 
 | Component | Technology | Version |
 |---|---|---|
-| Runtime | Node.js | >= 22.12.0 |
-| Discord library | discord.js | ^14.18.0 |
-| WebSocket server | ws | ^8.18.0 |
+| Runtime | Node.js | >= 22.18.0 |
+| Discord library | discord.js | ^14.28.1 |
+| WebSocket server | ws | ^8.23.1 |
 | HTTP client (VLC) | `fetch` (built into Node 22) | built-in |
 | Browser extension | Chrome Manifest V3 | n/a |
 | Language | TypeScript (ESM) | ^5.8.3 |
-| Dev runner | tsx | ^4.19.4 |
-| Build | tsup | ^8.4.0 |
+| Dev runner | tsx | ^4.23.15 |
+| Build | tsup | ^9.0.0 |
 
 ## Known Limitations / Roadmap
 
