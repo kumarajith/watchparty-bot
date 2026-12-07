@@ -19,6 +19,9 @@
   }
 
   window.addEventListener('message', function(event) {
+    // Only accept commands posted by our content script in this same window,
+    // not by iframes or other windows that can postMessage to the page.
+    if (event.source !== window) return;
     if (!event.data || event.data.type !== 'WATCHPARTY_CMD') return;
 
     var id = event.data.id;

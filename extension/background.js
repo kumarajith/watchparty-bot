@@ -2,13 +2,13 @@
  * Background Service Worker for Movie Night Controller.
  *
  * Responsibilities:
- * - Maintains a persistent WebSocket connection to the companion app (ws://localhost:9393)
+ * - Maintains a persistent WebSocket connection to the companion app (ws://127.0.0.1:9393)
  * - Routes state updates from content scripts to the WebSocket
  * - Routes commands from the WebSocket to the appropriate tab
  * - Auto-reconnects with exponential backoff on disconnect
  */
 
-const WS_URL = 'ws://localhost:9393';
+const WS_URL = 'ws://127.0.0.1:9393';
 
 /** @type {WebSocket|null} */
 let socket = null;

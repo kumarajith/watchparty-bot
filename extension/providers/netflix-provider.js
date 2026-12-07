@@ -57,6 +57,7 @@ class NetflixProvider extends BaseVideoProvider {
    */
   _listenForResponses() {
     window.addEventListener('message', (event) => {
+      if (event.source !== window) return;
       if (!event.data || event.data.type !== 'WATCHPARTY_RESP') return;
       const { id, data } = event.data;
       const pending = this._pending.get(id);
